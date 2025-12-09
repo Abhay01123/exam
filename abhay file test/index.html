@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Real-Time Notifications</title>
+</head>
+<body>
+    <h2>Notifications:</h2>
+    <ul id="notifications"></ul>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io("http://localhost:3000"); 
+
+        socket.on("connect", () => {
+            console.log("Connected to server:", socket.id);
+        });
+
+        
+        socket.on("userRegistered", data => {
+            const li = document.createElement("li");
+            li.textContent = `${data.user} registered`;
+            document.getElementById("notifications").appendChild(li);
+        });
+
+        socket.on("userLoggedIn", data => {
+            const li = document.createElement("li");
+            li.textContent = `${data.user} logged in`;
+            document.getElementById("notifications").appendChild(li);
+        });
+    </script>
+</body>
+</html>
